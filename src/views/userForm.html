@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>User form</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:40px;line-height:1.5}
+    label{display:block;margin-top:12px}
+    input,select{padding:10px;border-radius:10px;border:1px solid #e5e7eb;width:420px;max-width:100%}
+    .row{max-width:720px}
+    .btn{display:inline-block;margin-top:16px;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;background:white;cursor:pointer}
+    .btnlink{margin-left:10px}
+    .err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:10px;border-radius:12px;max-width:720px}
+    .muted{color:#6b7280}
+  </style>
+</head>
+<body>
+  <h1><%= mode === "edit" ? "Редактирование пользователя" : "Создание пользователя" %></h1>
+  <p class="muted">Форма демонстрирует слой View и обработку контроллером.</p>
+
+  <% if (error) { %>
+    <div class="err"><b>Ошибка:</b> <%= error %></div>
+  <% } %>
+
+  <div class="row">
+    <form method="post" action="<%= mode === 'edit' ? ('/users/page/edit/' + user._id) : '/users/page/new' %>">
+      <label>Email</label>
+      <input name="email" type="email" required value="<%= user?.email || '' %>"/>
+
+      <label>Имя</label>
+      <input name="name" type="text" required minlength="2" value="<%= user?.name || '' %>"/>
+
+      <label>Роль</label>
+      <select name="role">
+        <option value="customer" <%= (user?.role === 'customer' || !user?.role) ? 'selected' : '' %>>customer</option>
+        <option value="admin" <%= user?.role === 'admin' ? 'selected' : '' %>>admin</option>
+        <option value="manager" <%= user?.role === 'manager' ? 'selected' : '' %>>manager</option>
+      </select>
+
+      <label>Телефон</label>
+      <input name="phone" type="text" value="<%= user?.phone || '' %>"/>
+
+      <button class="btn" type="submit"><%= mode === "edit" ? "Сохранить" : "Создать" %></button>
+      <a class="btn btnlink" href="/users/page/list">Назад к списку</a>
+    </form>
+  </div>
+</body>
+</html>

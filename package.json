@@ -1,0 +1,30 @@
+{
+  "name": "mvc-ecommerce-system",
+  "version": "1.0.0",
+  "description": "Учебный проект: MVC (Express + EJS + MongoDB/Mongoose) для подсистемы пользователей интернет-магазина.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "mvc",
+    "express",
+    "mongoose",
+    "ejs",
+    "crud"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.5.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "type": "module"
+}
